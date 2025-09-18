@@ -1,0 +1,42 @@
+---
+title: "Assigment 1"
+author: "Sophia DiClemente"
+date: "2025-09-18"
+output: html_document
+---
+
+## Loading Data into r
+```{r}
+library(readr)
+Historic_Harmful_Algal_Bloom_Events_2000_2006 <- read_csv("~/Desktop/Historic_Harmful_Algal_Bloom_Events_2000_-_2006.csv")
+```
+This data looked at the phytoplankton, Karenia brevis in Florida and to show the spatially distribution of it during the years 2000-2006. The data took time measurements, longitude, latitude, species collected, depth, and count of species
+
+## Plotting data
+
+## Figure 1
+
+```{r}
+plot(y = Historic_Harmful_Algal_Bloom_Events_2000_2006$DEPTH, x = Historic_Harmful_Algal_Bloom_Events_2000_2006$LATITUDE,
+xlab = "Algal Bloom Latitude",
+ylab = "Algal Bloom Depth")
+```
+Figure 1. The middle latitude seems to be where majority of the algae is found. 
+
+## Figure 2
+
+```{r}
+plot(x = log10(Historic_Harmful_Algal_Bloom_Events_2000_2006$COUNT_), y = log10(Historic_Harmful_Algal_Bloom_Events_2000_2006$DEPTH),
+xlab = "Algae Count",
+ylab = "Algae Depth")
+```
+Figure 2. This figure represents the relationship between the amount of Algae collected over the study and the depth at which the algae was collected. 
+
+## Figure 3
+
+```{r}
+plot(x = Historic_Harmful_Algal_Bloom_Events_2000_2006$LONGITUDE, y= log10(Historic_Harmful_Algal_Bloom_Events_2000_2006$COUNT_),
+xlab = "Longitude",
+ylab = "Algae Count")
+```
+Figure 3. This figure shows the relationship between the longitude and the count of algae collected. This data shows that around -82 longitude majority of alge was collected.
